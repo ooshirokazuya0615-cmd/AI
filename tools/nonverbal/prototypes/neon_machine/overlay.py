@@ -19,10 +19,10 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont
 
 S = importlib.import_module(os.environ.get('SONGS_MODULE', 'songs7'))
-FONT_DIR = Path('/usr/share/fonts/truetype/crosextra')
+FONT_DIR = Path(os.environ.get('NV_FONT_DIR') or '/usr/share/fonts/truetype/crosextra')   # (NV_FONT_DIR on a Mac)
 SERIF_B = str(FONT_DIR / 'Caladea-Bold.ttf')
 # a concert programme, not an office slide: Inter for the words, Caladea for the years, thin gold rules
-INTER = Path('/usr/share/fonts/opentype/inter')
+INTER = Path(os.environ.get('NV_FONT_DIR') or '/usr/share/fonts/opentype/inter')
 SANS = str(INTER / 'Inter-Regular.otf')
 SANS_B = str(INTER / 'Inter-SemiBold.otf')
 CHOICE = str(INTER / 'Inter-Regular.otf')                          # (Inter has the check mark and the dots)

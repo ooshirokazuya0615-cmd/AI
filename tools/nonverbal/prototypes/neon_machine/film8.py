@@ -412,6 +412,14 @@ def mouth_o(ch, t0, t1, s=1.9):
 
 # ================================================================ v8: the marble plays the score written on the wall
 FREESERIF = '/usr/share/fonts/truetype/freefont/FreeSerif.ttf'
+
+
+def font_file(path):
+    """A font by its Linux path; where that is missing (a Mac), the same file from NV_FONT_DIR."""
+    alt = os.environ.get('NV_FONT_DIR')
+    return str(Path(alt) / Path(path).name) if alt and not os.path.exists(path) else path
+
+
 C, GAPS = S.timeline()
 for h_ in C:          # on the score every written note has its own head (no second bounce on one head)
     if h_['mech'] == 'again':
@@ -946,7 +954,7 @@ def night_sky(nt_, b, rows):
 def text_obj(txt, loc, size, m, rot=(math.radians(90), 0, 0), align='CENTER', font=None):
     cu = bpy.data.curves.new('txt', 'FONT')
     cu.body = txt
-    cu.font = bpy.data.fonts.load(font or FREESERIF, check_existing=True)
+    cu.font = bpy.data.fonts.load(font_file(font or FREESERIF), check_existing=True)
     cu.size = size
     cu.align_x = align
     cu.align_y = 'CENTER'
@@ -2463,8 +2471,8 @@ for it_ in json.loads(os.environ.get('THUMB_TEXT', '[]')):
     m_ = (mat('thumbneon', col_, 0.3, emit=col_, emit_s=it_.get('glow', 2.2)) if neon_ else mat('thumbink', col_, 0.55))
     cu_ = bpy.data.curves.new('thumbtxt', 'FONT')
     cu_.body = it_['text']
-    cu_.font = bpy.data.fonts.load(it_.get('font') or ('/usr/share/fonts/opentype/inter/Inter-ExtraBold.otf' if neon_
-                                   else '/usr/share/fonts/truetype/crosextra/Carlito-Bold.ttf'), check_existing=True)
+    cu_.font = bpy.data.fonts.load(font_file(it_.get('font') or ('/usr/share/fonts/opentype/inter/Inter-ExtraBold.otf'
+                                   if neon_ else '/usr/share/fonts/truetype/crosextra/Carlito-Bold.ttf')), check_existing=True)
     cu_.size, cu_.align_x, cu_.align_y = size_, 'CENTER', 'CENTER'
     cu_.space_line = 0.9
     cu_.extrude, cu_.bevel_depth = 0.02 * size_ / 0.15, 0.003 * size_ / 0.15
